@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07142b" />
+  <title>Merry Christmas 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <canvas id="scene" role="img" aria-label="Glowing green and red procedural Christmas tree with spiral light ribbons, a window with a full moon, wrapped gifts, and an interactive kitten."></canvas>
+
+    <div class="hud-stats" id="hudStats">frame 1   glyphs+strokes 0   t 0.00s</div>
+
+    <nav aria-label="Controls">
+      <button id="replayBtn" type="button">↻ Replay</button>
+      <button id="snowBtn" type="button" aria-pressed="false">Snow +</button>
+    </nav>
+
+    <div class="greeting" id="greeting">
+      <h1>Merry Christmas</h1>
+    </div>
+
+    <div class="start-overlay" id="startOverlay">
+      <button id="startBtn" type="button">▶ Play Christmas Intro</button>
+    </div>
+
+    <audio id="bgMusic" src="music.mp4" loop preload="auto"></audio>
+  </main>
+
+  <script src="script.js"></script>
+
+  <!-- Magical Gift Box Opening Transition -->
+<style>
+  #giftTransition {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 16, 0);
+    backdrop-filter: blur(0px);
+    transition: background 0.5s ease, backdrop-filter 0.5s ease;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  #giftTransition.active {
+    display: flex;
+    background: rgba(2, 6, 16, 0.78);
+    backdrop-filter: blur(6px);
+    pointer-events: auto;
+  }
+
+  .magic-box {
+    position: relative;
+    width: 120px;
+    height: 110px;
+    transform: scale(0.45);
+    filter: drop-shadow(0 0 24px rgba(255, 200, 90, 0.45));
+  }
+
+  /* Step 1: Shake, Step 2: Zoom forward */
+  #giftTransition.active .magic-box {
+    animation:
+      boxShake 0.65s ease-in-out 0s 1,
+      boxZoom 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+  }
+
+  @keyframes boxShake {
+    0%, 100% { transform: scale(0.45) rotate(0deg); }
+    15% { transform: scale(0.48) rotate(-10deg); }
+    30% { transform: scale(0.50) rotate(10deg); }
+    45% { transform: scale(0.52) rotate(-8deg); }
+    60% { transform: scale(0.54) rotate(8deg); }
+    75% { transform: scale(0.55) rotate(-5deg); }
+    90% { transform: scale(0.56) rotate(4deg); }
+  }
+
+  @keyframes boxZoom {
+    from { transform: scale(0.56) translateY(10px); }
+    to   { transform: scale(1.85) translateY(0); }
+  }
+
+  .mbox-base {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 100px;
+    height: 76px;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #c9263a 0%, #8c1122 100%);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 190, 90, 0.25);
+  }
+
+  /* Vertical golden ribbon */
+  .mbox-base::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 100%;
+    background: linear-gradient(90deg, #b8842f, #ffe28c, #d4a147);
+  }
+
+  .mbox-lid {
+    position: absolute;
+    top: 8px;
+    left: 2px;
+    width: 116px;
+    height: 30px;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #e0364c 0%, #9e172a 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    transform-origin: left bottom;
+    z-index: 3;
+  }
+
+  .mbox-lid::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 100%;
+    background: linear-gradient(90deg, #b8842f, #ffe28c, #d4a147);
+  }
+
+  .mbox-bow {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  }
+
+  /* Step 3: Lid pops open */
+  #giftTransition.open-lid .mbox-lid {
+    animation: lidPopOpen 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes lidPopOpen {
+    0%   { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-95px) translateX(-28px) rotate(-42deg); opacity: 0.2; }
+  }
+
+  /* Warm golden light flash fading into gift.html */
+  .magic-flash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #fffef0 0%, #ffe6a1 38%, rgba(255, 190, 90, 0) 72%);
+    opacity: 0;
+    transform: scale(0.2);
+    pointer-events: none;
+    z-index: 10000;
+  }
+
+  #giftTransition.open-lid .magic-flash {
+    animation: flashExpand 0.85s ease-out 0.15s forwards;
+  }
+
+  @keyframes flashExpand {
+    0%   { opacity: 0; transform: scale(0.2); }
+    45%  { opacity: 0.95; transform: scale(1.6); }
+    100% { opacity: 1; transform: scale(2.8); background: #040914; }
+  }
+
+  .burst-heart {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    font-size: var(--s, 22px);
+    pointer-events: none;
+    z-index: 10001;
+    animation: burstOut 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes burstOut {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--r)); }
+  }
+</style>
+
+<div id="giftTransition" aria-hidden="true">
+  <div class="magic-box">
+    <div class="mbox-lid"><span class="mbox-bow">🎀</span></div>
+    <div class="mbox-base"></div>
+  </div>
+  <div class="magic-flash"></div>
+</div>
+
+<script>
+  (function () {
+    const overlay = document.getElementById('giftTransition');
+    let opening = false;
+
+    function triggerGiftOpening(targetUrl) {
+      if (opening) return;
+      opening = true;
+
+      overlay.classList.add('active');
+
+      // After shake (0.65s) + zoom forward (0.75s), pop the lid open
+      setTimeout(() => {
+        overlay.classList.add('open-lid');
+        const icons = ['❤️', '💖', '✨', '💗', '⭐', '💕'];
+        for (let i = 0; i < 32; i++) {
+          const el = document.createElement('span');
+          el.className = 'burst-heart';
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 110 + Math.random() * 220;
+          el.style.setProperty('--s', `${16 + Math.random() * 22}px`);
+          el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--dy', `${Math.sin(angle) * dist - 40}px`);
+          el.style.setProperty('--r', `${(Math.random() - 0.5) * 90}deg`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1200);
+        }
+      }, 1350);
+
+      // Smoothly go to gift.html right as the glow fills the screen
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 2200);
+    }
+        window.triggerGiftOpening = triggerGiftOpening; 
+        
+    // Intercept clicks on any link to gift.html
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="gift.html"]');
+      if (link) {
+        e.preventDefault();
+        triggerGiftOpening(link.href);
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

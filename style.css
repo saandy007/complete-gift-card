@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+main {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #040914;
+  font-family: Georgia, serif;
+}
+
+main {
+  position: relative;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+nav {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  top: max(16px, env(safe-area-inset-top));
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+nav button {
+  border: 1px solid rgba(255, 224, 150, 0.45);
+  background: rgba(10, 20, 38, 0.72);
+  color: #fff3d6;
+  border-radius: 999px;
+  font: 12px/1.15 Georgia, serif;
+  padding: 0.5em 1.05em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+nav button:hover,
+nav button:focus-visible,
+nav button[aria-pressed="true"] {
+  background: rgba(45, 70, 95, 0.9);
+  border-color: #ffe8a3;
+  color: #fffbe8;
+}
+
+.hud-stats {
+  position: absolute;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  font: 10px/1.2 'Courier New', monospace;
+  color: rgba(190, 210, 230, 0.55);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.greeting {
+  position: absolute;
+  top: max(22px, env(safe-area-inset-top));
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  z-index: 6;
+}
+
+.greeting.visible {
+  opacity: 1;
+}
+
+.greeting h1 {
+  font-family: "Great Vibes", "Edwardian Script ITC", "Snell Roundhand", cursive;
+  font-weight: 400;
+  font-size: clamp(40px, 9vw, 68px);
+  color: #fff8dc;
+  text-shadow:
+    0 0 12px rgba(255, 224, 130, 0.9),
+    0 0 28px rgba(255, 190, 90, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.start-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 8, 18, 0.88);
+  z-index: 20;
+  transition: opacity 0.45s ease;
+}
+
+.start-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#startBtn {
+  border: 1px solid rgba(255, 224, 150, 0.75);
+  background: rgba(20, 32, 52, 0.85);
+  color: #fff6d4;
+  font: 16px/1.2 'Courier New', Courier, monospace;
+  padding: 14px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(255, 215, 110, 0.32);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#startBtn:hover,
+#startBtn:focus-visible {
+  transform: scale(1.04);
+  box-shadow: 0 0 36px rgba(255, 215, 110, 0.55);
+}

@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#040914" />
+  <title>Your Christmas Gifts 🎁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      background: linear-gradient(180deg, #02050e 0%, #071326 48%, #0b1b33 100%);
+      color: #fff6dc;
+      font-family: Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .moon {
+      position: fixed;
+      top: 42px;
+      right: 9%;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffef2 0%, #f9eac0 58%, #d9c287 100%);
+      box-shadow:
+        0 0 38px rgba(255, 240, 190, 0.72),
+        0 0 95px rgba(255, 224, 145, 0.35),
+        inset -10px -8px 20px rgba(170, 145, 90, 0.25);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 28% 62%, rgba(160, 140, 95, 0.22) 0%, transparent 18%),
+        radial-gradient(circle at 65% 34%, rgba(160, 140, 95, 0.18) 0%, transparent 14%),
+        radial-gradient(circle at 58% 72%, rgba(160, 140, 95, 0.15) 0%, transparent 12%);
+    }
+
+    .santa-track {
+      position: fixed;
+      top: 66px;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .santa-flyer {
+      position: absolute;
+      top: 0;
+      left: -260px;
+      width: 240px;
+      height: 60px;
+      opacity: 0.9;
+      filter: drop-shadow(0 0 8px rgba(255, 232, 165, 0.45));
+      animation: flySanta 22s linear infinite;
+    }
+
+    @keyframes flySanta {
+      0%   { transform: translateX(-20px) translateY(10px) rotate(-2deg); }
+      25%  { transform: translateX(30vw) translateY(-6px) rotate(1deg); }
+      50%  { transform: translateX(60vw) translateY(4px) rotate(-1deg); }
+      75%  { transform: translateX(90vw) translateY(-8px) rotate(2deg); }
+      100% { transform: translateX(calc(115vw + 260px)) translateY(2px) rotate(-1deg); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .back-btn {
+      align-self: flex-start;
+      text-decoration: none;
+      color: #ffe8a3;
+      border: 1px solid rgba(255, 224, 150, 0.35);
+      background: rgba(10, 20, 38, 0.72);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      font-size: clamp(38px, 9vw, 56px);
+      text-align: center;
+      color: #fff8dc;
+      text-shadow: 0 0 14px rgba(255, 215, 110, 0.8), 0 2px 10px rgba(0, 0, 0, 0.7);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(220, 232, 248, 0.78);
+      margin-bottom: 20px;
+      text-align: center;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(255, 224, 150, 0.35);
+      background: rgba(10, 20, 38, 0.78);
+      color: #e6ecf5;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font: 13px/1 Georgia, serif;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: rgba(40, 62, 88, 0.92);
+      border-color: #ffe8a3;
+      color: #fff8dc;
+      box-shadow: 0 0 18px rgba(255, 215, 110, 0.3);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(8, 17, 34, 0.82);
+      border: 1px solid rgba(255, 224, 150, 0.38);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 210, 110, 0.1);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      display: none;
+      position: relative;
+      overflow: visible;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .card.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      color: #ffe8a3;
+      margin-bottom: 14px;
+    }
+
+    /* ================= GIFT 1: REAL LOVE LETTER + FLOWING HEARTS ================= */
+    .letter-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 20;
+      font-size: var(--size, 18px);
+      color: var(--color, #ff4d6d);
+      text-shadow: 0 0 12px rgba(255, 85, 120, 0.85);
+      animation: floatHeartUp var(--dur, 2.8s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatHeartUp {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.35) rotate(0deg); }
+      18% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx, 0px), var(--dy, -220px)) scale(1.2) rotate(var(--rot, 20deg));
+      }
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 190px;
+      margin: 12px auto 6px;
+      cursor: pointer;
+      perspective: 800px;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(155deg, #f8e9c9 0%, #ead1a3 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(160, 115, 60, 0.18);
+      border: 1px solid rgba(196, 152, 92, 0.6);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-wrap:hover .envelope-body {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .envelope-body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 155px solid transparent;
+      border-right: 155px solid transparent;
+      border-top: 102px solid rgba(212, 174, 116, 0.55);
+      filter: drop-shadow(0 2px 3px rgba(100, 65, 25, 0.2));
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e6495c 0%, #9e1628 65%, #690b18 100%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 190, 190, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #ffdce0;
+      animation: sealPulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .envelope-label {
+      position: relative;
+      z-index: 2;
+      margin-top: 16px;
+      font-family: "Dancing Script", cursive;
+      font-size: 21px;
+      color: #5c3a21;
+    }
+
+    .letter-paper {
+      display: none;
+      position: relative;
+      text-align: left;
+      background:
+        radial-gradient(circle at top right, rgba(255, 210, 215, 0.35), transparent 45%),
+        linear-gradient(180deg, #fffaf0 0%, #f7ebd2 55%, #f0deb8 100%);
+      color: #362216;
+      border-radius: 8px;
+      padding: 28px 22px 26px;
+      border: 1px solid #d4b27a;
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.52),
+        inset 0 0 32px rgba(180, 130, 75, 0.22);
+      overflow: hidden;
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(184, 128, 92, 0.38);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .letter-paper::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      animation: paperShimmer 6.5s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes paperShimmer {
+      0% { left: -120%; }
+      35%, 100% { left: 160%; }
+    }
+
+    .letter-paper.open {
+      display: block;
+      animation: unfoldLetter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: top center;
+    }
+
+    @keyframes unfoldLetter {
+      from { opacity: 0; transform: scaleY(0.15) translateY(-18px); }
+      to { opacity: 1; transform: scaleY(1) translateY(0); }
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 13px;
+      color: #8c5a44;
+    }
+
+    .letter-text {
+      font-family: "Dancing Script", cursive;
+      font-size: 21.5px;
+      line-height: 1.62;
+      color: #3a2318;
+      position: relative;
+      z-index: 2;
+    }
+
+    .float-char {
+      display: inline-block;
+      opacity: 0;
+      animation:
+        charAppear 0.45s ease forwards,
+        charFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes charAppear {
+      from { opacity: 0; transform: translateY(8px) scale(0.92); filter: blur(2px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes charFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.4px); }
+    }
+
+    .letter-sign {
+      margin-top: 16px;
+      text-align: right;
+      font-family: "Great Vibes", cursive;
+      font-size: 30px;
+      color: #8f1d2c;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .letter-sign.visible { opacity: 1; }
+
+    /* ================= GIFT 2: ORBITAL VOICE NOTE PLAYLIST ================= */
+    .orbit-player {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      margin: 6px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 224, 150, 0.22);
+      box-shadow: 0 0 28px rgba(255, 215, 110, 0.08);
+      pointer-events: none;
+    }
+
+    .orbit-ring.outer {
+      width: 248px;
+      height: 248px;
+      border-style: dashed;
+      border-color: rgba(255, 224, 150, 0.16);
+      animation: spinSlow 36s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orb-center {
+      position: relative;
+      z-index: 4;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid #ffe8a3;
+      background: radial-gradient(circle at 35% 30%, #fff4cf 0%, #e5b964 55%, #b57e32 100%);
+      color: #2c1808;
+      font-size: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(255, 215, 110, 0.45), inset 0 2px 8px rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .orb-center:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 38px rgba(255, 215, 110, 0.65);
+    }
+
+    .orb-center.playing {
+      animation: orbPulse 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbPulse {
+      from { box-shadow: 0 0 24px rgba(255, 215, 110, 0.45), 0 0 0 0 rgba(255, 215, 110, 0.35); }
+      to { box-shadow: 0 0 42px rgba(255, 215, 110, 0.8), 0 0 0 18px rgba(255, 215, 110, 0); }
+    }
+
+    .orb-pill {
+      position: absolute;
+      z-index: 5;
+      border: 1px solid rgba(255, 224, 150, 0.38);
+      background: rgba(16, 28, 52, 0.86);
+      color: #eef3fa;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font: 12.5px Georgia, serif;
+      cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: all 0.22s ease;
+    }
+
+    .orb-pill:hover {
+      transform: scale(1.08);
+      border-color: #ffe8a3;
+      background: rgba(42, 62, 92, 0.94);
+    }
+
+    .orb-pill.active {
+      background: linear-gradient(135deg, rgba(255, 224, 140, 0.92), rgba(235, 185, 95, 0.9));
+      color: #241406;
+      font-weight: 600;
+      border-color: #fff6d1;
+      box-shadow: 0 0 22px rgba(255, 215, 110, 0.6);
+    }
+
+    .pos-1 { top: 22px; left: 8%; }
+    .pos-2 { top: 112px; left: 1%; border-color: rgba(255, 120, 140, 0.55); }
+    .pos-3 { bottom: 26px; left: 6%; }
+    .pos-4 { top: 68px; right: 2%; }
+    .pos-5 { bottom: 42px; right: 8%; border-color: rgba(255, 120, 140, 0.55); }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      margin: 6px 0 8px;
+    }
+
+    .bar {
+      width: 4px;
+      height: 8px;
+      background: linear-gradient(to top, #e84354, #ffe08a);
+      border-radius: 4px;
+      transition: height 0.15s ease;
+    }
+
+    .playing .bar {
+      animation: pulseBar 0.8s infinite ease-in-out alternate;
+    }
+    .playing .bar:nth-child(odd) { animation-duration: 0.65s; }
+    .playing .bar:nth-child(3n) { animation-duration: 0.95s; }
+    .playing .bar:nth-child(2n) { animation-delay: 0.2s; }
+
+    @keyframes pulseBar {
+      from { height: 6px; opacity: 0.6; }
+      to { height: 32px; opacity: 1; }
+    }
+
+    .voice-progress {
+      width: 100%;
+      max-width: 280px;
+      margin: 6px auto 4px;
+      accent-color: #ffe08a;
+      cursor: pointer;
+    }
+
+    .voice-hint {
+      font-size: 12px;
+      color: rgba(215, 226, 240, 0.72);
+      margin-top: 8px;
+    }
+
+    /* ================= GIFT 3: PRETTY STAR JAR + LOVE BUTTON ================= */
+    .jar-stage {
+      position: relative;
+      width: 100%;
+      min-height: 315px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 130px;
+      margin-bottom: 8px;
+    }
+
+    .pop-scroll {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 96%;
+      max-width: 330px;
+      min-height: 92px;
+      transform: translateX(-50%) translateY(95px) scale(0.35);
+      opacity: 0;
+      padding: 14px 16px 12px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fff8e2 0%, #f1dca8 100%);
+      color: #2f1f12;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      border: 1px solid #d4af6a;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 224, 130, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    .pop-scroll::before,
+    .pop-scroll::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 100%;
+      height: 8px;
+      left: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #c49a52, #f5dca4, #c49a52);
+    }
+    .pop-scroll::after { top: auto; bottom: -6px; }
+
+    .pop-scroll.show {
+      animation: riseOutOfJar 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes riseOutOfJar {
+      0% { opacity: 0; transform: translateX(-50%) translateY(115px) scale(0.28) rotate(-4deg); }
+      55% { opacity: 1; transform: translateX(-50%) translateY(-10px) scale(1.04) rotate(1deg); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .love-btn {
+      border: 1px solid rgba(180, 90, 95, 0.45);
+      background: rgba(255, 255, 255, 0.65);
+      color: #7a2936;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font: 12.5px Georgia, serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .love-btn:hover { transform: scale(1.06); }
+
+    .love-btn.liked {
+      background: #e83b54;
+      border-color: #c22138;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(232, 59, 84, 0.5);
+      animation: heartPop 0.35s ease;
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .jar-wrap {
+      position: relative;
+      width: 170px;
+      height: 185px;
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .jar-lid {
+      width: 88px;
+      height: 18px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #5d4c3b 0%, #c8a26a 35%, #f0d7a1 52%, #9a7846 80%, #4d3d2e 100%);
+      border-radius: 5px 5px 2px 2px;
+      border: 1px solid rgba(255, 242, 200, 0.55);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: left bottom;
+    }
+
+    .jar-wrap.lid-open .jar-lid {
+      transform: translateY(-18px) rotate(-28deg);
+    }
+
+    .jar-neck {
+      width: 96px;
+      height: 12px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, rgba(160, 205, 255, 0.35), rgba(255, 255, 255, 0.25), rgba(160, 205, 255, 0.3));
+      border-left: 2px solid rgba(205, 230, 255, 0.55);
+      border-right: 2px solid rgba(205, 230, 255, 0.55);
+      position: relative;
+    }
+
+    .jar-twine {
+      position: absolute;
+      top: 4px;
+      left: -4px;
+      right: -4px;
+      height: 4px;
+      background: #e05263;
+      border-radius: 99px;
+      box-shadow: 0 0 8px rgba(255, 110, 130, 0.55);
+    }
+
+    .jar-body {
+      position: relative;
+      width: 148px;
+      height: 150px;
+      margin: -2px auto 0;
+      border: 2px solid rgba(205, 230, 255, 0.62);
+      border-radius: 28px 28px 36px 36px;
+      background:
+        radial-gradient(circle at 50% 62%, rgba(255, 214, 102, 0.26) 0%, rgba(255, 180, 90, 0.08) 48%, rgba(16, 36, 66, 0.58) 100%);
+      box-shadow:
+        inset 0 0 26px rgba(255, 224, 135, 0.24),
+        0 12px 28px rgba(0, 0, 0, 0.45),
+        0 0 32px rgba(255, 210, 120, 0.22);
+      overflow: hidden;
+    }
+
+    .jar-body::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      width: 12px;
+      height: 112px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.04));
+      pointer-events: none;
+    }
+
+    .jar-star {
+      position: absolute;
+      color: #ffe285;
+      text-shadow: 0 0 10px #ffd24d, 0 0 18px rgba(255, 200, 80, 0.85);
+      animation: jarFloat 3.2s infinite ease-in-out alternate;
+    }
+
+    @keyframes jarFloat {
+      from { transform: translateY(0px) rotate(-10deg) scale(0.92); opacity: 0.78; }
+      to { transform: translateY(-7px) rotate(10deg) scale(1.1); opacity: 1; }
+    }
+
+    .jar-sparkle {
+      position: absolute;
+      left: 50%;
+      top: 140px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff2a8;
+      box-shadow: 0 0 10px #ffd866;
+      pointer-events: none;
+      z-index: 7;
+      animation: sparkleBurst 0.9s ease-out forwards;
+    }
+
+    @keyframes sparkleBurst {
+      from { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      to { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
+    }
+
+    .draw-btn {
+      margin-top: 14px;
+      border: 1px solid #ffe8a3;
+      background: linear-gradient(135deg, rgba(255, 215, 110, 0.22), rgba(232, 67, 84, 0.22));
+      color: #fff8dc;
+      font: 14px Georgia, serif;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 215, 110, 0.22);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .draw-btn:hover {
+      transform: scale(1.04);
+      background: linear-gradient(135deg, rgba(255, 215, 110, 0.34), rgba(232, 67, 84, 0.32));
+    }
+
+    .jar-caption {
+      font-size: 11.5px;
+      color: rgba(215, 226, 240, 0.72);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="moon" aria-hidden="true"></div>
+
+  <div class="santa-track" aria-hidden="true">
+    <svg class="santa-flyer" viewBox="0 0 240 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 42 Q28 34 54 39" stroke="rgba(255,226,140,0.45)" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <circle cx="14" cy="39" r="1.4" fill="#ffe699"/>
+      <circle cx="28" cy="36" r="1.1" fill="#fff4cc"/>
+      <path d="M48 44 H88 C95 44 98 38 96 34 C94 31 90 32 90 35" stroke="#0d1624" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M52 44 V36 H84 L89 28 H76 L72 34 H52 Z" fill="#0d1624"/>
+      <circle cx="62" cy="28" r="6" fill="#0d1624"/>
+      <path d="M68 25 C68 20 75 20 75 25 L76 34 H66 Z" fill="#0d1624"/>
+      <circle cx="71" cy="19" r="4" fill="#0d1624"/>
+      <path d="M77 27 Q112 31 142 29 T196 28" stroke="#ffe6a8" stroke-width="1" stroke-opacity="0.7"/>
+      <g transform="translate(132, 22)" fill="#0d1624">
+        <ellipse cx="14" cy="12" rx="10" ry="4.5"/>
+        <path d="M20 9 L26 2 L29 4 L23 11 Z"/>
+        <path d="M25 2 L23 -4 M25 -1 L28 -3 M27 2 L31 -3" stroke="#0d1624" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M7 15 L4 23 M11 15 L10 23 M18 15 L21 23 M21 15 L24 21" stroke="#0d1624" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(182, 18)" fill="#0d1624">
+        <ellipse cx="14" cy="12" rx="10" ry="4.5"/>
+        <path d="M20 9 L26 2 L29 4 L23 11 Z"/>
+        <path d="M25 2 L23 -4 M25 -1 L28 -3 M27 2 L31 -3" stroke="#0d1624" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M7 15 L4 23 M11 15 L10 23 M18 15 L21 23 M21 15 L24 21" stroke="#0d1624" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="30" cy="4" r="1.8" fill="#ff4d5a"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="content">
+    <a href="index.html" class="back-btn">← Back to Tree</a>
+    <h1>For You</h1>
+    <p class="subtitle">Three little Christmas gifts</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="letter" role="tab">💌 Letter</button>
+      <button class="tab-btn" data-tab="voice" role="tab">🎙️ Voice Note</button>
+      <button class="tab-btn" data-tab="jar" role="tab">✨ Star Jar</button>
+    </div>
+
+    <!-- GIFT 1: REAL LOVE LETTER (Opens First) -->
+    <section id="letter" class="card active">
+      <h2>A Letter for You</h2>
+      <div class="letter-stage">
+        <div class="envelope-wrap" id="openEnvelope" role="button" tabindex="0" aria-label="Open love letter">
+          <div class="envelope-body">
+            <div class="wax-seal">♥</div>
+            <div class="envelope-label">Tap to break the seal</div>
+          </div>
+        </div>
+
+        <div class="letter-paper" id="letterPaper">
+          <div class="letter-header">
+            <span>December 25, 2026</span>
+            <span>🌹</span>
+          </div>
+          <div class="letter-text" id="letterText"></div>
+          <div class="letter-sign" id="letterSign">Yours solely ❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIFT 2: ORBITAL VOICE NOTE PLAYLIST -->
+    <section id="voice" class="card">
+      <h2>Messages in My Voice</h2>
+
+      <div class="orbit-player">
+        <div class="orbit-ring outer" aria-hidden="true"></div>
+        <div class="orbit-ring" aria-hidden="true"></div>
+
+        <button class="orb-center" id="voiceBtn" type="button" aria-label="Play or pause voice note">▶</button>
+
+        <button class="orb-pill pos-1 active" type="button" data-src="merry%20christmas.aac">🎄 Merry Christmas</button>
+        <button class="orb-pill pos-2" type="button" data-src="love.aac">❤️ Love</button>
+        <button class="orb-pill pos-3" type="button" data-src="miss.aac">🥺 When You Miss Me</button>
+        <button class="orb-pill pos-4" type="button" data-src="reassurance.aac">🤍 Reassurance</button>
+        <button class="orb-pill pos-5" type="button" data-src="pig.aac">🐷 Pig</button>
+      </div>
+
+      <div class="waveform" id="waveform">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+
+      <input type="range" class="voice-progress" id="voiceProgress" value="0" min="0" max="100" step="0.1" aria-label="Audio progress" />
+      <p class="voice-hint" id="voiceStatus">Pick a voice note and press play.</p>
+      <audio id="voiceAudio" src="merry%20christmas.aac" preload="metadata"></audio>
+    </section>
+
+    <!-- GIFT 3: PRETTY STAR JAR -->
+    <section id="jar" class="card">
+      <h2>A Jar of Sweet Notes</h2>
+
+      <div class="jar-stage" id="jarStage">
+        <div class="pop-scroll" id="popScroll">
+          <span id="noteMessage">Tap to draw a glowing star note ✨</span>
+          <button class="love-btn" id="loveBtn" type="button" style="display:none;">🤍 Love this note</button>
+        </div>
+
+        <div class="jar-wrap" id="jarWrap" title="Tap the jar to draw a note">
+          <div class="jar-lid"></div>
+          <div class="jar-neck"><div class="jar-twine"></div></div>
+          <div class="jar-body">
+            <span class="jar-star" style="top:18px; left:24px; font-size:20px;">★</span>
+            <span class="jar-star" style="top:28px; right:22px; font-size:16px; animation-delay:.4s;">✦</span>
+            <span class="jar-star" style="top:54px; left:52px; font-size:28px; animation-delay:.9s;">★</span>
+            <span class="jar-star" style="bottom:32px; left:20px; font-size:18px; animation-delay:1.2s;">★</span>
+            <span class="jar-star" style="bottom:20px; right:26px; font-size:24px; animation-delay:1.6s;">★</span>
+            <span class="jar-star" style="bottom:56px; right:18px; font-size:15px; animation-delay:.2s;">✦</span>
+            <span class="jar-star" style="bottom:14px; left:58px; font-size:14px; animation-delay:.7s;">★</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="draw-btn" id="drawBtn">✨ Tap to Draw a Message</button>
+      <p class="jar-caption" id="jarCaption">No repeats until you read all 14 notes.</p>
+    </section>
+  </div>
+
+  <script>
+    // --- Night Sky Stars + Light Snowfall ---
+    const skyCanvas = document.getElementById('skyCanvas');
+    const sctx = skyCanvas.getContext('2d');
+    let sw, sh;
+    const stars = [];
+    const flakes = [];
+
+    function resizeSky() {
+      sw = skyCanvas.width = window.innerWidth;
+      sh = skyCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeSky);
+    resizeSky();
+
+    for (let i = 0; i < 95; i++) {
+      stars.push({
+        x: Math.random(),
+        y: Math.random() * 0.72,
+        r: 0.6 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        spd: 0.8 + Math.random() * 1.8
+      });
+    }
+
+    for (let i = 0; i < 55; i++) {
+      flakes.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1.0 + Math.random() * 2.2,
+        speed: 0.0005 + Math.random() * 0.001,
+        drift: Math.random() * Math.PI * 2
+      });
+    }
+
+    function drawSky(t) {
+      sctx.clearRect(0, 0, sw, sh);
+      const sec = t / 1000;
+
+      for (const st of stars) {
+        const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(sec * st.spd + st.phase));
+        sctx.fillStyle = `rgba(255, 248, 224, ${alpha})`;
+        sctx.beginPath();
+        sctx.arc(st.x * sw, st.y * sh, st.r, 0, Math.PI * 2);
+        sctx.fill();
+      }
+
+      for (const f of flakes) {
+        f.y = (f.y + f.speed) % 1;
+        const x = (f.x * sw + Math.sin(sec * 0.5 + f.drift + f.y * 4) * 14 + sw) % sw;
+        const y = f.y * sh;
+        sctx.fillStyle = 'rgba(235, 244, 255, 0.7)';
+        sctx.beginPath();
+        sctx.arc(x, y, f.r, 0, Math.PI * 2);
+        sctx.fill();
+      }
+
+      requestAnimationFrame(drawSky);
+    }
+    requestAnimationFrame(drawSky);
+
+    // --- Tab Switching ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.card');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        cards.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // --- Gift 1: Real Love Letter + Flowing Hearts + Writing Preview ---
+    const rawLetter = `My dearest Xinyu,
+Even with all the distance between us right now, you are my favorite part of every single day. Thank you for bringing so much warmth, laughter, and light into my life.
+Every time I think of you, I feel a little spark of joy that carries me through the day. You are my heart's home, and I am endlessly grateful for you. And I want to cherish this feeling forever.
+I hope this letter reminds you of how much you are cherished and adored. Whenever you miss me, I hope you come back to this little page, hear my voice, and remember how deeply you mean to me.
+
+而赞迪普，只真心、深沉且唯一地爱着鑫语。`;
+
+    const openEnvelope = document.getElementById('openEnvelope');
+    const letterPaper = document.getElementById('letterPaper');
+    const letterText = document.getElementById('letterText');
+    const letterSign = document.getElementById('letterSign');
+    let letterBuilt = false;
+
+   function spawnFlowingHearts(originEl) {
+      const rect = originEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const heartChars = ['❤️', '💗', '💖', '💕', '💞', '💓', '♥', '❣️'];
+
+      // Wave 1: Big burst right from the envelope (55 hearts)
+      for (let i = 0; i < 55; i++) {
+        setTimeout(() => {
+          const h = document.createElement('span');
+          h.className = 'floating-heart';
+          h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+          h.style.left = `${cx + (Math.random() - 0.5) * 260}px`;
+          h.style.top = `${cy + (Math.random() - 0.5) * 90}px`;
+          h.style.setProperty('--size', `${16 + Math.random() * 28}px`);
+          h.style.setProperty('--dx', `${(Math.random() - 0.5) * window.innerWidth * 0.85}px`);
+          h.style.setProperty('--dy', `${-180 - Math.random() * 420}px`);
+          h.style.setProperty('--rot', `${(Math.random() - 0.5) * 70}deg`);
+          h.style.setProperty('--dur', `${2.4 + Math.random() * 2.2}s`);
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 4800);
+        }, i * 32);
+      }
+
+      // Wave 2: Gentle rising hearts from the bottom while the letter writes out (30 hearts)
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const h = document.createElement('span');
+          h.className = 'floating-heart';
+          h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+          h.style.left = `${Math.random() * window.innerWidth}px`;
+          h.style.top = `${window.innerHeight - 20}px`;
+          h.style.setProperty('--size', `${14 + Math.random() * 22}px`);
+          h.style.setProperty('--dx', `${(Math.random() - 0.5) * 140}px`);
+          h.style.setProperty('--dy', `${-window.innerHeight * 0.85}px`);
+          h.style.setProperty('--rot', `${(Math.random() - 0.5) * 45}deg`);
+          h.style.setProperty('--dur', `${3.2 + Math.random() * 2.2}s`);
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 5600);
+        }, 500 + i * 110);
+      }
+    }
+    function buildFloatingLetter() {
+      if (letterBuilt) return;
+      letterBuilt = true;
+      let idx = 0;
+      const frag = document.createDocumentFragment();
+      for (const ch of rawLetter) {
+        if (ch === '\n') {
+          frag.appendChild(document.createElement('br'));
+        } else if (ch === ' ') {
+          frag.appendChild(document.createTextNode(' '));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'float-char';
+          span.textContent = ch;
+          const appearDelay = (idx * 0.02).toFixed(2);
+          const floatDelay = ((idx % 12) * 0.25).toFixed(2);
+          span.style.animationDelay = `${appearDelay}s, ${floatDelay}s`;
+          frag.appendChild(span);
+          idx++;
+        }
+      }
+      letterText.appendChild(frag);
+      setTimeout(() => letterSign.classList.add('visible'), idx * 20 + 250);
+    }
+
+    openEnvelope.addEventListener('click', () => {
+      spawnFlowingHearts(openEnvelope);
+      openEnvelope.style.display = 'none';
+      letterPaper.classList.add('open');
+      setTimeout(buildFloatingLetter, 350);
+    });
+
+    // --- Gift 2: Orbital Voice Note Playlist ---
+    const voiceAudio = document.getElementById('voiceAudio');
+    const voiceBtn = document.getElementById('voiceBtn');
+    const waveform = document.getElementById('waveform');
+    const voiceStatus = document.getElementById('voiceStatus');
+    const voiceProgress = document.getElementById('voiceProgress');
+    const orbPills = document.querySelectorAll('.orb-pill');
+
+    function playCurrentTrack(label) {
+      voiceAudio.play().then(() => {
+        voiceBtn.textContent = '⏸';
+        voiceBtn.classList.add('playing');
+        waveform.classList.add('playing');
+        voiceStatus.textContent = `Playing: ${label}`;
+      }).catch(() => {
+        voiceStatus.textContent = 'Make sure the .aac files are in the same folder as gift.html.';
+      });
+    }
+
+    orbPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        orbPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        voiceAudio.src = pill.dataset.src;
+        voiceProgress.value = 0;
+        playCurrentTrack(pill.textContent);
+      });
+    });
+
+    voiceBtn.addEventListener('click', () => {
+      if (voiceAudio.paused) {
+        const activePill = document.querySelector('.orb-pill.active');
+        playCurrentTrack(activePill ? activePill.textContent : 'Voice Note');
+      } else {
+        voiceAudio.pause();
+        voiceBtn.textContent = '▶';
+        voiceBtn.classList.remove('playing');
+        waveform.classList.remove('playing');
+        voiceStatus.textContent = 'Paused';
+      }
+    });
+
+    voiceAudio.addEventListener('timeupdate', () => {
+      if (voiceAudio.duration) {
+        voiceProgress.value = (voiceAudio.currentTime / voiceAudio.duration) * 100;
+      }
+    });
+
+    voiceProgress.addEventListener('input', () => {
+      if (voiceAudio.duration) {
+        voiceAudio.currentTime = (voiceProgress.value / 100) * voiceAudio.duration;
+      }
+    });
+
+    voiceAudio.addEventListener('ended', () => {
+      voiceBtn.textContent = '▶';
+      voiceBtn.classList.remove('playing');
+      waveform.classList.remove('playing');
+      voiceStatus.textContent = 'Finished — pick another note or replay.';
+    });
+
+    // --- Gift 3: Star Jar (Shuffle Deck — No Repeats + Love Button) ---
+    const notes = [
+      "Even on the days you feel like giving up, remember how far you've already come. I'm so proud of you.",
+      "Your tears are never a weakness. They just show how much heart you carry.",
+      "You don't have to be perfect to be loved. You are already deeply loved.",
+      "Take a deep breath. You are doing better than you think, Xinyu.",
+      "You are my heart's home. No matter how many kilometers separate us, you are my favorite place.",
+      "I fell for you not because you're perfect, but because you're real. Every version of you is precious to me.",
+      "Zandeep loves Xinyu—truly, deeply, and only.",
+      "Every day I'm grateful that a girl as special as you chose me. I won't take your heart for granted.",
+      "Distance means so little when someone means so much. You mean everything to me.",
+      "I want to cherish this feeling forever—just like I promised.",
+      "You don't have to carry everything alone anymore. Lean on me whenever you're tired.",
+      "I'm working hard on my exams too, so I can become a man worthy of standing beside you.",
+      "One day, I will walk out of that airport in Sichuan, see you holding flowers, and hug you so tight.",
+      "Who is the cutest, sleepiest, funniest girl in Yibin? Hint: she's reading this note right now."
+    ];
+
+    let likedSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('xinyu_liked_notes') || '[]');
+      likedSet = new Set(saved);
+    } catch (_) {}
+
+    let deck = [];
+    let currentNoteIndex = -1;
+
+    function refillDeck() {
+      deck = notes.map((_, i) => i);
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      if (deck.length > 1 && deck[deck.length - 1] === currentNoteIndex) {
+        [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
+      }
+    }
+    refillDeck();
+
+    const jarStage = document.getElementById('jarStage');
+    const jarWrap = document.getElementById('jarWrap');
+    const popScroll = document.getElementById('popScroll');
+    const noteMessage = document.getElementById('noteMessage');
+    const loveBtn = document.getElementById('loveBtn');
+    const drawBtn = document.getElementById('drawBtn');
+    const jarCaption = document.getElementById('jarCaption');
+
+    function updateLoveButton() {
+      if (currentNoteIndex === -1) {
+        loveBtn.style.display = 'none';
+        return;
+      }
+      loveBtn.style.display = 'inline-flex';
+      const isLiked = likedSet.has(currentNoteIndex);
+      loveBtn.classList.toggle('liked', isLiked);
+      loveBtn.textContent = isLiked ? '❤️ Loved' : '🤍 Love this note';
+    }
+
+    function updateCaption() {
+      const left = deck.length;
+      const loved = likedSet.size;
+      jarCaption.textContent = left > 0
+        ? `${left} fresh note${left === 1 ? '' : 's'} left in this round • ${loved} loved ❤️`
+        : `All ${notes.length} read! Next tap reshuffles • ${loved} loved ❤️`;
+    }
+
+    function spawnSparkles() {
+      for (let i = 0; i < 12; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'jar-sparkle';
+        const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
+        const dist = 48 + Math.random() * 52;
+        sp.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        sp.style.setProperty('--dy', `${-Math.abs(Math.sin(angle) * dist) - 25}px`);
+        jarStage.appendChild(sp);
+        setTimeout(() => sp.remove(), 950);
+      }
+    }
+
+    function drawStarNote() {
+      if (deck.length === 0) refillDeck();
+      currentNoteIndex = deck.pop();
+
+      jarWrap.classList.add('lid-open');
+      spawnSparkles();
+
+      popScroll.classList.remove('show');
+      void popScroll.offsetWidth;
+      noteMessage.textContent = notes[currentNoteIndex];
+      updateLoveButton();
+      updateCaption();
+      popScroll.classList.add('show');
+
+      setTimeout(() => jarWrap.classList.remove('lid-open'), 1100);
+    }
+
+    loveBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (currentNoteIndex === -1) return;
+      if (likedSet.has(currentNoteIndex)) {
+        likedSet.delete(currentNoteIndex);
+      } else {
+        likedSet.add(currentNoteIndex);
+      }
+      try {
+        localStorage.setItem('xinyu_liked_notes', JSON.stringify([...likedSet]));
+      } catch (_) {}
+      updateLoveButton();
+      updateCaption();
+    });
+
+    drawBtn.addEventListener('click', drawStarNote);
+    jarWrap.addEventListener('click', drawStarNote);
+    updateCaption();
+  </script>
+</body>
+</html>
